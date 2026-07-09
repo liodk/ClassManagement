@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroom Management System | ระบบจัดการชั้นเรียนมัธยมศึกษา</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <!-- Class logo SVG -->
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+            <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h1>ม.5/12</h1>
+          <p>Classroom Management</p>
+        </div>
+      </div>
+      
+      <nav class="nav-links">
+        <li class="nav-item active" data-tab="dashboard">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>แดชบอร์ด</span>
+          </a>
+        </li>
+        <li class="nav-item" data-tab="directory">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>ข้อมูลนักเรียน</span>
+          </a>
+        </li>
+        <li class="nav-item" data-tab="attendance">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+            <span>เช็คชื่อประจำวัน</span>
+          </a>
+        </li>
+        <li class="nav-item" data-tab="behavior">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>คะแนนความประพฤติ</span>
+          </a>
+        </li>
+        <li class="nav-item" data-tab="seatmap">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+            <span>ผังห้องเรียน</span>
+          </a>
+        </li>
+        <li class="nav-item" data-tab="settings">
+          <a href="#">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>ตั้งค่าข้อมูล</span>
+          </a>
+        </li>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-avatar">ครู</div>
+        <div class="user-info">
+          <h4>ครูสมศรี แสนดี</h4>
+          <p>ครูประจำชั้น ม.5/12</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Content Header (Title + Date display) -->
+      <header class="content-header">
+        <div class="header-title">
+          <h2 id="section-title">แดชบอร์ดภาพรวมห้องเรียน</h2>
+          <p class="current-date-text">โหลดข้อมูล...</p>
+        </div>
+        <div class="header-actions">
+          <div class="current-date">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="current-date-text">กำลังโหลด...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- -------------------------------------------------- -->
+      <!-- TAB 1: DASHBOARD -->
+      <!-- -------------------------------------------------- -->
+      <section id="dashboard-section" class="page-section active">
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card primary">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="dash-total-students">-</span>
+              <span class="stat-label">นักเรียนในชั้นเรียน</span>
+            </div>
+          </div>
+          <div class="stat-card secondary">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="dash-gender-ratio">-</span>
+              <span class="stat-label">สัดส่วนชาย / หญิง</span>
+            </div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="dash-avg-points">-</span>
+              <span class="stat-label">คะแนนความประพฤติเฉลี่ย</span>
+            </div>
+          </div>
+          <div class="stat-card warning">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="dash-attendance-rate">-</span>
+              <span class="stat-label">อัตราการเข้าเรียนวันนี้</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Charts and Activities -->
+        <div class="dashboard-grid">
+          <!-- Column 1: Attendance Chart -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <div class="card-title">
+                <h3>สถิติการเข้าชั้นเรียนวันนี้</h3>
+                <p>จำนวนการมาเรียน ขาด สาย ลา ประจำวันปัจจุบัน</p>
+              </div>
+            </div>
+            
+            <div class="chart-container">
+              <div class="chart-bar-wrap">
+                <div class="chart-bar-col">
+                  <div class="chart-bar" id="bar-present" data-val="0 คน"></div>
+                  <span class="chart-bar-label">มาเรียน</span>
+                </div>
+                <div class="chart-bar-col">
+                  <div class="chart-bar" id="bar-late" data-val="0 คน"></div>
+                  <span class="chart-bar-label">สาย</span>
+                </div>
+                <div class="chart-bar-col">
+                  <div class="chart-bar" id="bar-absent" data-val="0 คน"></div>
+                  <span class="chart-bar-label">ขาด</span>
+                </div>
+                <div class="chart-bar-col">
+                  <div class="chart-bar" id="bar-sick" data-val="0 คน"></div>
+                  <span class="chart-bar-label">ลา</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Recent logs -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <div class="card-title">
+                <h3>กิจกรรมล่าสุดในชั้นเรียน</h3>
+                <p>ข้อมูลความเคลื่อนไหว 10 รายการล่าสุด</p>
+              </div>
+            </div>
+            
+            <div class="activity-list" id="dashboard-activities">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------- -->
+      <!-- TAB 2: STUDENT DIRECTORY -->
+      <!-- -------------------------------------------------- -->
+      <section id="directory-section" class="page-section">
+        <!-- Search and Filters -->
+        <div class="search-filter-container">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-student" placeholder="ค้นหาตามชื่อ, ชื่อเล่น, รหัสนักเรียน...">
+          </div>
+          <div class="filter-group">
+            <select class="select-custom" id="filter-gender">
+              <option value="all">เพศทั้งหมด</option>
+              <option value="male">ชาย</option>
+              <option value="female">หญิง</option>
+            </select>
+            <select class="select-custom" id="filter-status">
+              <option value="active">ปกติ (เรียนอยู่)</option>
+              <option value="inactive">จำหน่ายออก</option>
+              <option value="all">สถานะทั้งหมด</option>
+            </select>
+            <button class="btn btn-primary" id="btn-add-student">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>เพิ่มนักเรียน</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Table -->
+        <div class="table-container">
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th style="width: 80px; text-align: center;">เลขที่</th>
+                <th style="width: 120px;">รหัสนักเรียน</th>
+                <th>ข้อมูลนักเรียน</th>
+                <th style="width: 100px;">เพศ</th>
+                <th style="width: 150px;">เบอร์ติดต่อ</th>
+                <th style="width: 120px;">คะแนนความประพฤติ</th>
+                <th style="width: 120px;">สถานะ</th>
+                <th style="width: 160px; text-align: center;">จัดการข้อมูล</th>
+              </tr>
+            </thead>
+            <tbody id="student-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------- -->
+      <!-- TAB 3: ATTENDANCE TRACKER -->
+      <!-- -------------------------------------------------- -->
+      <section id="attendance-section" class="page-section">
+        <!-- Date selecting header -->
+        <div class="attendance-header-actions">
+          <div class="attendance-date-picker">
+            <label for="attendance-date" style="font-weight: 600;">เลือกวันที่เช็คชื่อ:</label>
+            <input type="date" id="attendance-date">
+          </div>
+          <div class="attendance-summary-banner">
+            <div class="attendance-sum-card present">
+              <span class="label">มาเรียน</span>
+              <span class="val" id="sum-present">0</span>
+            </div>
+            <div class="attendance-sum-card late">
+              <span class="label">มาสาย</span>
+              <span class="val" id="sum-late">0</span>
+            </div>
+            <div class="attendance-sum-card absent">
+              <span class="label">ขาดเรียน</span>
+              <span class="val" id="sum-absent">0</span>
+            </div>
+            <div class="attendance-sum-card sick">
+              <span class="label">ลาป่วย/กิจ</span>
+              <span class="val" id="sum-sick">0</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary" id="btn-all-present">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>มาเรียนทั้งหมด</span>
+          </button>
+        </div>
+
+        <!-- Student Attendance Checklist -->
+        <div class="attendance-student-list" id="attendance-students-container">
+          <!-- Rows will be injected here by app.js -->
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------- -->
+      <!-- TAB 4: BEHAVIOR LOG -->
+      <!-- -------------------------------------------------- -->
+      <section id="behavior-section" class="page-section">
+        <div class="dashboard-card" style="width:100%;">
+          <div class="card-header">
+            <div class="card-title">
+              <h3>ระบบคะแนนความประพฤติและจิตพิสัย</h3>
+              <p>จัดลำดับนักเรียนตามคะแนนความประพฤติสะสม สามารถบวกหรือลดคะแนนตามกิจกรรมของโรงเรียน</p>
+            </div>
+          </div>
+          <div class="attendance-student-list" id="behavior-students-container">
+            <!-- Table content rendered via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------- -->
+      <!-- TAB 5: SEAT MAP -->
+      <!-- -------------------------------------------------- -->
+      <section id="seatmap-section" class="page-section">
+        <div class="seat-map-controls">
+          <div>
+            <h3 style="font-size:1.15rem; font-weight:600;">ผังที่นั่งในห้องเรียน ม.5/12</h3>
+            <p style="color:var(--text-muted); font-size:0.8rem; margin-top:2px;">จัดผังโต๊ะเรียนของนักเรียนจำนวน 24 ที่นั่ง สามารถเช็คสถานะการเข้าเรียนและคะแนนปัจจุบันได้ทันที</p>
+          </div>
+          <div>
+            <span style="font-size:0.8rem; color:var(--text-secondary); display:flex; align-items:center; gap:0.5rem;">
+              <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--status-present);"></span> มาเรียน | 
+              <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--status-late);"></span> สาย | 
+              <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--status-absent);"></span> ขาด | 
+              <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--status-sick);"></span> ลา
+            </span>
+          </div>
+        </div>
+
+        <div class="seat-map-grid-container">
+          <!-- Teacher desk / blackboard -->
+          <div class="classroom-board">กระดานดำหน้าห้องเรียน / โต๊ะคุณครู</div>
+          
+          <div class="seat-grid" id="seat-grid-container">
+            <!-- Desks rendered via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------- -->
+      <!-- TAB 6: SETTINGS -->
+      <!-- -------------------------------------------------- -->
+      <section id="settings-section" class="page-section">
+        <div class="settings-grid">
+          <!-- Backup Card -->
+          <div class="settings-card">
+            <h4>
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>ส่งออกข้อมูลสำรอง (Backup)</span>
+            </h4>
+            <p>บันทึกประวัตินักเรียนทั้งหมด ผังห้องเรียน คะแนนความประพฤติ และข้อมูลเช็คชื่อมาเรียนลงเป็นไฟล์สำรองข้อมูล JSON เพื่อบันทึกเก็บไว้ในเครื่องคอมพิวเตอร์ของคุณ</p>
+            <button class="btn btn-primary" id="btn-export" style="align-self: flex-start; margin-top: auto;">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>ดาวน์โหลดไฟล์สำรอง (.json)</span>
+            </button>
+          </div>
+
+          <!-- Restore Card -->
+          <div class="settings-card">
+            <h4>
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>นำเข้าข้อมูลสำรอง (Restore)</span>
+            </h4>
+            <p>อัปโหลดไฟล์สำรองข้อมูล JSON เพื่อนำประวัตินักเรียนและคะแนนจิตพิสัยทั้งหมดกลับมาในกรณีที่เปลี่ยนเครื่องคอมพิวเตอร์หรือข้อมูลสูญหาย (การกู้คืนจะเขียนทับข้อมูลในเครื่องปัจจุบันทั้งหมด)</p>
+            <div style="align-self: flex-start; margin-top: auto; display: flex; flex-direction: column; gap: 0.5rem; width: 100%;">
+              <input type="file" id="file-import" accept=".json" style="display: none;">
+              <button class="btn btn-secondary" onclick="document.getElementById('file-import').click()">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>เลือกไฟล์เพื่อนำเข้าข้อมูล</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Reset Card -->
+          <div class="settings-card" style="border-color: rgba(239, 68, 68, 0.2);">
+            <h4 style="color: var(--status-absent);">
+              <svg viewBox="0 0 24 24" style="stroke: var(--status-absent);"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>ล้างข้อมูลระบบ (Reset)</span>
+            </h4>
+            <p>ล้างฐานข้อมูลนักเรียนและข้อมูลการบันทึกทั้งหมด เพื่อใช้เตรียมการเริ่มปีการศึกษาใหม่ ระบบจะกู้ข้อมูลจำลอง (Mock Data) 15 คนเริ่มต้นขึ้นมาทำงานแทนเพื่อการสาธิตการเข้าใช้อีกครั้ง</p>
+            <button class="btn btn-danger" id="btn-reset" style="align-self: flex-start; margin-top: auto;">
+              <svg viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span>ล้างข้อมูลชั้นเรียนทั้งหมด</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- -------------------------------------------------- -->
+  <!-- MODAL: ADD / EDIT STUDENT -->
+  <!-- -------------------------------------------------- -->
+  <div class="modal-overlay" id="modal-student">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">เพิ่มนักเรียนใหม่</h3>
+        <button class="modal-close">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="student-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            
+            <div class="form-col-span-2 form-group">
+              <label>รูปโปรไฟล์นักเรียน</label>
+              <div class="form-avatar-preview">
+                <div class="avatar-preview-box" id="photo-preview">+</div>
+                <div>
+                  <input type="file" id="student-photo" accept="image/*" style="display: none;">
+                  <button type="button" class="btn btn-secondary" style="padding: 0.5rem 0.85rem; font-size: 0.8rem;" onclick="document.getElementById('student-photo').click()">อัปโหลดรูปภาพ</button>
+                  <p style="font-size:0.7rem; color:var(--text-muted); margin-top:6px;">รองรับรูปภาพ JPG, PNG ขนาดไม่เกิน 2MB</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="student-id">รหัสประจำตัวนักเรียน <span style="color:var(--status-abs); color:red;">*</span></label>
+              <input type="text" id="student-id" class="form-input" placeholder="เช่น 10001" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="student-number">เลขที่ในห้องเรียน <span style="color:red;">*</span></label>
+              <input type="number" id="student-number" class="form-input" min="1" max="50" required>
+            </div>
+
+            <div class="form-group">
+              <label for="student-prefix">คำนำหน้าชื่อ <span style="color:red;">*</span></label>
+              <select id="student-prefix" class="form-input" required>
+                <option value="นาย">นาย</option>
+                <option value="นางสาว">นางสาว</option>
+                <option value="เด็กชาย">เด็กชาย</option>
+                <option value="เด็กหญิง">เด็กหญิง</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="student-nickname">ชื่อเล่น</label>
+              <input type="text" id="student-nickname" class="form-input" placeholder="เช่น ศักดิ์">
+            </div>
+
+            <div class="form-group">
+              <label for="student-firstname">ชื่อจริง <span style="color:red;">*</span></label>
+              <input type="text" id="student-firstname" class="form-input" placeholder="เช่น สมศักดิ์" required>
+            </div>
+
+            <div class="form-group">
+              <label for="student-lastname">นามสกุล <span style="color:red;">*</span></label>
+              <input type="text" id="student-lastname" class="form-input" placeholder="เช่น รักดี" required>
+            </div>
+
+            <div class="form-group">
+              <label for="student-gender">เพศ <span style="color:red;">*</span></label>
+              <select id="student-gender" class="form-input" required>
+                <option value="male">ชาย</option>
+                <option value="female">หญิง</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="student-status">สถานะภาพ <span style="color:red;">*</span></label>
+              <select id="student-status" class="form-input" required>
+                <option value="active">ปกติ (เรียนอยู่)</option>
+                <option value="inactive">จำหน่ายออก</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="student-phone">เบอร์ติดต่อของนักเรียน</label>
+              <input type="text" id="student-phone" class="form-input" placeholder="เช่น 081-234-5678">
+            </div>
+
+            <div class="form-group">
+              <label for="student-parent-phone">เบอร์ติดต่อผู้ปกครอง</label>
+              <input type="text" id="student-parent-phone" class="form-input" placeholder="เช่น 089-876-5432">
+            </div>
+
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- -------------------------------------------------- -->
+  <!-- MODAL: ADJUST BEHAVIOR POINTS -->
+  <!-- -------------------------------------------------- -->
+  <div class="modal-overlay" id="modal-behavior">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">ปรับคะแนนความประพฤติ</h3>
+        <button class="modal-close">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="behavior-form">
+        <div class="modal-body" style="display:flex; flex-direction:column; gap:1.25rem;">
+          
+          <!-- Positive / Negative selectors -->
+          <div class="points-selector">
+            <div class="points-type-btn plus" id="behavior-type-plus">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>คะแนนบวก (+)</span>
+            </div>
+            <div class="points-type-btn minus" id="behavior-type-minus">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>คะแนนลบ (-)</span>
+            </div>
+          </div>
+
+          <!-- Reason selection -->
+          <div class="form-group">
+            <label for="behavior-reason-select">สาเหตุการให้คะแนน</label>
+            <select id="behavior-reason-select" class="form-input">
+              <!-- Templates added by JS -->
+            </select>
+            <input type="text" id="behavior-reason-custom" class="form-input" style="display:none; margin-top:0.5rem;" placeholder="พิมพ์เหตุผลอื่นๆ ระบุด้วยตนเอง...">
+          </div>
+
+          <!-- Score points amount -->
+          <div class="form-group">
+            <label for="behavior-points">จำนวนคะแนนความประพฤติที่ต้องการปรับ</label>
+            <input type="number" id="behavior-points" class="form-input" min="1" max="100" placeholder="เช่น 5" required>
+          </div>
+
+          <!-- Point logs history -->
+          <div class="form-group">
+            <label>ประวัติการปรับคะแนนของนักเรียนคนนี้</label>
+            <div class="points-history-list" id="behavior-history-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">ยืนยันรายการ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- -------------------------------------------------- -->
+  <!-- MODAL: ASSIGN SEAT MAP -->
+  <!-- -------------------------------------------------- -->
+  <div class="modal-overlay" id="modal-assign-seat">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title">มอบหมายโต๊ะที่นั่ง</h3>
+        <button class="modal-close">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:1.25rem;">
+        <div class="form-group">
+          <label for="seat-student-select">เลือกนักเรียนที่ต้องการมอบหมาย</label>
+          <select id="seat-student-select" class="form-input">
+            <!-- Injected dynamically by JS -->
+          </select>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">เฉพาะนักเรียนสถานะปกติ (Active) ที่ยังไม่ได้ลงทะเบียนที่นั่งเรียนบนผังเท่านั้น</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-close-modal">ยกเลิก</button>
+        <button class="btn btn-primary" id="btn-assign-seat-submit">ยืนยันจัดที่นั่ง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Javascript code -->
+  <script src="mockData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
